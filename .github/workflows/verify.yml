@@ -1,0 +1,29 @@
+name: verify-evidence
+"on":
+  push:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Harness rerun
+        run: |
+          if [ ! -f MANIFEST.sha256 ]; then echo "manifest not generated yet; skipping"; exit 0; fi
+          python3 harness.py > /tmp/rerun.log
+          cmp /tmp/rerun.log logs/harness.log
+          cmp logs/harness.log logs/clean-copy.log
+          echo "harness rerun byte-identical: OK"
+      - name: Manifest
+        run: |
+          if [ ! -f MANIFEST.sha256 ]; then echo "manifest not generated yet; skipping"; exit 0; fi
+          sha256sum -c MANIFEST.sha256
+      - name: Tamper-abort
+        run: |
+          if [ ! -f MANIFEST.sha256 ]; then echo "manifest not generated yet; skipping"; exit 0; fi
+          mkdir -p /tmp/tampered
+          cp -r README.md REPORT.md INDEX.md harness.py verify_upstream.sh ci-evidence.md MANIFEST.sha256 logs .github /tmp/tampered/
+          echo tampered >> /tmp/tampered/harness.py
+          if (cd /tmp/tampered && sha256sum -c MANIFEST.sha256); then echo "TAMPER NOT DETECTED"; exit 1; else echo "tamper detected, aborted as expected"; fi
+      - name: Pin
+        run: bash verify_upstream.sh
