@@ -1,0 +1,43 @@
+name: generate-evidence
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run harness
+        run: |
+          mkdir -p logs
+          python3 harness.py | tee logs/harness.log
+      - name: Clean-copy rerun
+        run: |
+          rm -rf /tmp/clean-copy && mkdir -p /tmp/clean-copy
+          cp harness.py /tmp/clean-copy/
+          (cd /tmp/clean-copy && python3 harness.py > clean.log)
+          cp /tmp/clean-copy/clean.log logs/clean-copy.log
+          cmp logs/harness.log logs/clean-copy.log
+          echo "clean-copy byte-identical: OK" | tee logs/clean-copy-check.log
+          sha256sum logs/harness.log logs/clean-copy.log | tee -a logs/clean-copy-check.log
+      - name: Upstream pin
+        run: bash verify_upstream.sh | tee logs/upstream-pin.log
+      - name: Manifest
+        run: |
+          sha256sum README.md REPORT.md INDEX.md harness.py verify_upstream.sh ci-evidence.md .github/workflows/evidence.yml .github/workflows/verify.yml logs/harness.log logs/clean-copy.log logs/clean-copy-check.log logs/upstream-pin.log > MANIFEST.sha256
+          cat MANIFEST.sha256
+          sha256sum -c MANIFEST.sha256
+      - name: Tamper-abort
+        run: |
+          mkdir -p /tmp/tampered
+          cp -r README.md REPORT.md INDEX.md harness.py verify_upstream.sh ci-evidence.md MANIFEST.sha256 logs .github /tmp/tampered/
+          echo tampered >> /tmp/tampered/harness.py
+          if (cd /tmp/tampered && sha256sum -c MANIFEST.sha256) > logs/tamper.log 2>&1; then echo "TAMPER NOT DETECTED" | tee -a logs/tamper.log; exit 1; else echo "tamper detected, verification aborted as expected" | tee -a logs/tamper.log; fi
+          cat logs/tamper.log
+      - name: Commit evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs MANIFEST.sha256
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Generate evidence logs and manifest" && git push; fi
