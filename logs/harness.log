@@ -1,0 +1,56 @@
+pinned_commit=0085a1ff885d6a446369cf73a4430f75af22be55
+PASS flag_burnable_value got=1 want=1
+PASS flag_only_xrp_value got=2 want=2
+PASS flag_trustlines_value got=4 want=4
+PASS flag_transferable_value got=8 want=8
+PASS flag_mutable_value got=16 want=16
+PASS known_flags_mask got=31 want=31
+PASS reserved_flag_detected got=True want=True
+PASS cipher_seq0_taxon0 got=2459 want=2459
+PASS cipher_seq0_taxon2459 got=0 want=0
+PASS cipher_seq1_taxon0 got=384162460 want=384162460
+PASS taxon_roundtrip_t0_s0 got=0 want=0
+PASS taxon_roundtrip_t0_s1 got=0 want=0
+PASS taxon_roundtrip_t0_s2 got=0 want=0
+PASS taxon_roundtrip_t0_s1000 got=0 want=0
+PASS taxon_roundtrip_t0_s4294967295 got=0 want=0
+PASS taxon_roundtrip_t1_s0 got=1 want=1
+PASS taxon_roundtrip_t1_s1 got=1 want=1
+PASS taxon_roundtrip_t1_s2 got=1 want=1
+PASS taxon_roundtrip_t1_s1000 got=1 want=1
+PASS taxon_roundtrip_t1_s4294967295 got=1 want=1
+PASS taxon_roundtrip_t2459_s0 got=2459 want=2459
+PASS taxon_roundtrip_t2459_s1 got=2459 want=2459
+PASS taxon_roundtrip_t2459_s2 got=2459 want=2459
+PASS taxon_roundtrip_t2459_s1000 got=2459 want=2459
+PASS taxon_roundtrip_t2459_s4294967295 got=2459 want=2459
+PASS taxon_roundtrip_t2147483648_s0 got=2147483648 want=2147483648
+PASS taxon_roundtrip_t2147483648_s1 got=2147483648 want=2147483648
+PASS taxon_roundtrip_t2147483648_s2 got=2147483648 want=2147483648
+PASS taxon_roundtrip_t2147483648_s1000 got=2147483648 want=2147483648
+PASS taxon_roundtrip_t2147483648_s4294967295 got=2147483648 want=2147483648
+PASS taxon_roundtrip_t4294967295_s0 got=4294967295 want=4294967295
+PASS taxon_roundtrip_t4294967295_s1 got=4294967295 want=4294967295
+PASS taxon_roundtrip_t4294967295_s2 got=4294967295 want=4294967295
+PASS taxon_roundtrip_t4294967295_s1000 got=4294967295 want=4294967295
+PASS taxon_roundtrip_t4294967295_s4294967295 got=4294967295 want=4294967295
+PASS taxon_dispersion_1000_seqs_distinct got=1000 want=1000
+PASS lcg_multiplier_1_mod_4 got=1 want=1
+PASS lcg_increment_odd got=1 want=1
+PASS id_length_32 got=32 want=32
+PASS id_flags_offset0 got=9 want=9
+PASS id_fee_offset2 got=500 want=500
+PASS id_issuer_offset4 got=b'\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13' want=b'\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13'
+PASS id_serial_offset28 got=7 want=7
+PASS id_unpack_roundtrip got=(9, 500, b'\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13', 12345, 7) want=(9, 500, b'\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13', 12345, 7)
+PASS all_32_flag_combinations_roundtrip got=True want=True
+PASS fee_max_boundary got=0.5 want=0.5
+PASS fee_above_max_rejected_model got=True want=True
+PASS offer_no_expiry_never_expired got=False want=False
+PASS offer_expiry_after_close_open got=False want=False
+PASS offer_expiry_equals_close_expired got=True want=True
+PASS offer_expiry_before_close_expired got=True want=True
+PASS offer_expiry_one_after_close_open got=False want=False
+cases=52 passed=52 failed=0
+results_sha256=95b17ec353405fe63125ff84eae1c9d963b09f0c69ee5edd6a9f7ccdc224ceb7
+HARNESS OK

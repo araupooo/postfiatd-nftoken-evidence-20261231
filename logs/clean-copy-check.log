@@ -1,0 +1,3 @@
+clean-copy byte-identical: OK
+a4369c9909c75404e4d2522475c199bbcbf22950fb4add548c643e07f72ab564  logs/harness.log
+a4369c9909c75404e4d2522475c199bbcbf22950fb4add548c643e07f72ab564  logs/clean-copy.log
